@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 96" width="900" height="96" role="img" aria-label="ZETXXS Footer">
+  <defs>
+    <linearGradient id="footer-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070709"/>
+      <stop offset="100%" stop-color="#101014"/>
+    </linearGradient>
+    <clipPath id="footer-clip">
+      <rect x="1" y="1" width="898" height="94" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .brand {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 5px;
+      fill: #FFFFFF;
+    }
+    .contact {
+      font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      fill: #A1A1AA;
+    }
+    .wave {
+      animation: waveFade 6s ease-in-out infinite;
+    }
+    @keyframes waveFade {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.55; }
+    }
+  </style>
+
+  <g clip-path="url(#footer-clip)">
+    <rect width="900" height="96" fill="url(#footer-bg)"/>
+    <path class="wave" d="M 0 74 Q 225 46 450 70 T 900 62" fill="none" stroke="#27272A" stroke-width="1.2"/>
+    <path class="wave" d="M 0 82 Q 260 58 520 78 T 900 72" fill="none" stroke="#3F3F46" stroke-width="1"/>
+
+    <text x="450" y="40" text-anchor="middle" class="brand">ZETXXS</text>
+    <text x="450" y="62" text-anchor="middle" class="contact">ES · EN · JP  —  zetxxscontact@gmail.com</text>
+  </g>
+
+  <rect x="1" y="1" width="898" height="94" rx="12" fill="none" stroke="#27272A" stroke-width="1.5"/>
+</svg>
