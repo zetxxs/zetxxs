@@ -70,12 +70,6 @@
 
 </div>
 
-<!--
-  Contribution Snake:
-  1. Sube este repo a GitHub como zetxxs/zetxxs.
-  2. Ve a la pestaña Actions -> "Generate Snake" -> "Run workflow".
-  3. Cuando termine, descomenta el bloque <div align="center">...</div> de abajo para mostrar la animación.
-
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zetxxs/zetxxs/output/github-snake-dark.svg" />
@@ -83,7 +77,6 @@
     <img alt="Contribution Snake" src="https://raw.githubusercontent.com/zetxxs/zetxxs/output/github-snake-dark.svg" />
   </picture>
 </div>
--->
 
 <div align="center">
 
