@@ -33,26 +33,7 @@ jobs:
           node -e '
             const fs = require("fs");
             const token = process.env.GITHUB_TOKEN;
-            const query = `
-              query {
-                user(login: "zetxxs") {
-                  followers { totalCount }
-                  repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
-                    totalCount
-                    nodes { stargazerCount }
-                  }
-                  contributionsCollection {
-                    totalCommitContributions
-                    restrictedContributionsCount
-                    totalPullRequestContributions
-                    totalIssueContributions
-                    contributionCalendar { totalContributions }
-                  }
-                  pullRequests { totalCount }
-                  issues { totalCount }
-                }
-              }
-            `;
+            const query = "query { user(login: \"zetxxs\") { followers { totalCount } repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) { totalCount nodes { stargazerCount } } contributionsCollection { totalCommitContributions restrictedContributionsCount contributionCalendar { totalContributions } } pullRequests { totalCount } issues { totalCount } } }";
             (async () => {
               const res = await fetch("https://api.github.com/graphql", {
                 method: "POST",
@@ -84,24 +65,26 @@ jobs:
 
               const rowsSvg = rows.map((r, i) => {
                 const y = 55 + i * 23;
-                return `<g transform="translate(24, ${y})">
-                  <svg x="0" y="-12" width="14" height="14" viewBox="0 0 16 16" fill="#FFFFFF"><path d="${r.icon}"/></svg>
-                  <text x="24" y="0" fill="#A1A1AA" font-size="12" font-weight="500" font-family="Segoe UI, Ubuntu, sans-serif">${r.label}</text>
-                  <text x="235" y="0" text-anchor="end" fill="#E4E4E7" font-size="12" font-weight="700" font-family="Segoe UI, Ubuntu, sans-serif">${r.value}</text>
-                </g>`;
+                return "<g transform=\"translate(24, " + y + ")\">" +
+                  "<svg x=\"0\" y=\"-12\" width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"#FFFFFF\"><path d=\"" + r.icon + "\"/></svg>" +
+                  "<text x=\"24\" y=\"0\" fill=\"#A1A1AA\" font-size=\"12\" font-weight=\"500\" font-family=\"Segoe UI, Ubuntu, sans-serif\">" + r.label + "</text>" +
+                  "<text x=\"235\" y=\"0\" text-anchor=\"end\" fill=\"#E4E4E7\" font-size=\"12\" font-weight=\"700\" font-family=\"Segoe UI, Ubuntu, sans-serif\">" + r.value + "</text>" +
+                  "</g>";
               }).join("\n");
 
-              const svg = `<svg width="420" height="175" viewBox="0 0 420 175" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0.5" y="0.5" width="419" height="174" rx="6" fill="#0D1117" stroke="#27272A"/>
-  <text x="24" y="30" fill="#FFFFFF" font-size="15" font-weight="700" font-family="Segoe UI, Ubuntu, sans-serif">zetxxs&apos;s GitHub Stats</text>
-  ${rowsSvg}
-  <g transform="translate(340, 96)">
-    <circle cx="0" cy="0" r="42" stroke="#27272A" stroke-width="5" fill="none"/>
-    <circle cx="0" cy="0" r="42" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-dasharray="264" stroke-dashoffset="44" stroke-linecap="round" transform="rotate(-90)"/>
-    <text x="0" y="3" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700" font-family="Segoe UI, Ubuntu, sans-serif">${totalContrib}</text>
-    <text x="0" y="20" text-anchor="middle" fill="#71717A" font-size="9" font-weight="600" font-family="Segoe UI, Ubuntu, sans-serif">CONTRIBS (1Y)</text>
-  </g>
-</svg>`;
+              const svg = [
+                "<svg width=\"420\" height=\"175\" viewBox=\"0 0 420 175\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">",
+                "  <rect x=\"0.5\" y=\"0.5\" width=\"419\" height=\"174\" rx=\"6\" fill=\"#0D1117\" stroke=\"#27272A\"/>",
+                "  <text x=\"24\" y=\"30\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"700\" font-family=\"Segoe UI, Ubuntu, sans-serif\">zetxxs&apos;s GitHub Stats</text>",
+                rowsSvg,
+                "  <g transform=\"translate(340, 96)\">",
+                "    <circle cx=\"0\" cy=\"0\" r=\"42\" stroke=\"#27272A\" stroke-width=\"5\" fill=\"none\"/>",
+                "    <circle cx=\"0\" cy=\"0\" r=\"42\" stroke=\"#FFFFFF\" stroke-width=\"5\" fill=\"none\" stroke-dasharray=\"264\" stroke-dashoffset=\"44\" stroke-linecap=\"round\" transform=\"rotate(-90)\"/>",
+                "    <text x=\"0\" y=\"3\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-size=\"20\" font-weight=\"700\" font-family=\"Segoe UI, Ubuntu, sans-serif\">" + totalContrib + "</text>",
+                "    <text x=\"0\" y=\"20\" text-anchor=\"middle\" fill=\"#71717A\" font-size=\"9\" font-weight=\"600\" font-family=\"Segoe UI, Ubuntu, sans-serif\">CONTRIBS (1Y)</text>",
+                "  </g>",
+                "</svg>"
+              ].join("\n");
               fs.writeFileSync("dist/github-stats.svg", svg, "utf8");
               console.log("Generated dist/github-stats.svg successfully");
             })().catch(err => { console.error(err); process.exit(1); });
