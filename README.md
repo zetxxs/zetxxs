@@ -65,7 +65,7 @@
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=zetxxs&show_icons=true&bg_color=0d1117&border_color=27272a&title_color=ffffff&text_color=a1a1aa&icon_color=ffffff" alt="GitHub Stats" height="175" />
+<img src="https://raw.githubusercontent.com/zetxxs/zetxxs/output/github-stats.svg" alt="GitHub Stats" height="175" />
 <img src="https://streak-stats.demolab.com/?user=zetxxs&theme=dark&hide_border=false&background=0D1117&border=27272A&ring=FFFFFF&fire=FFFFFF&currStreakLabel=E4E4E7&sideLabels=A1A1AA&currStreakNum=FFFFFF&sideNums=E4E4E7&dates=71717A" alt="GitHub Streak" height="175" />
 
 </div>
